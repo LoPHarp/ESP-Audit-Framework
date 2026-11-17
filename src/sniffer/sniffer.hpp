@@ -9,8 +9,9 @@ struct MacAddress
 {
     uint8_t addr[6];
     std::string toString() const;
+    static MacAddress FromString(std::string_view text);
 
-    bool operator==(const MacAddress& other) const 
+    bool operator==(const MacAddress& other) const
     {
         return memcmp(addr, other.addr, 6) == 0;
     }

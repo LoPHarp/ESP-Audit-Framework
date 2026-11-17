@@ -1,6 +1,7 @@
 #include "core_application.hpp"
-#include "MenuController.hpp"
-#include "../attacks/HandshakeCatcher.hpp"
+#include "../comm/SerialProtocol.hpp"
+#include "../storage/AccessPointManager.hpp"
+#include "../Attacks/HandshakeCatcher.hpp"
 //#include "../storage/PcapWriter.hpp"
 #include "../hardware/RTCManager.hpp"
 
@@ -32,21 +33,20 @@ void CoreApplication::Initialize()
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
     ESP_ERROR_CHECK(esp_wifi_start());
 
-    DisplayDriver::GetInstance().Initialize();
     AccessPointManager::GetInstance().Initialize();
-    InputManager::GetInstance().Initialize(); 
-    MenuController::GetInstance().Initialize();
     HandshakeCatcher::GetInstance().Initialize();
     //PcapWriter::GetInstance().Initialize();
     RTCManager::GetInstance().Initialize();
+    SerialProtocol::GetInstance().Initialize();
 }
 
 void CoreApplication::Run()
 {
+    // Приём команд от хоста идёт в отдельной задаче (SerialProtocol::RxTask).
+    // Здесь только периодически отдаём снапшот состояния обратно по UART.
     while (true)
     {
-        MenuController::GetInstance().ProcessInput();
-        MenuController::GetInstance().Update();
+        SerialProtocol::GetInstance().PublishState();
         vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
