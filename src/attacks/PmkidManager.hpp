@@ -11,12 +11,12 @@ class PmkidManager
 public:
     static PmkidManager& GetInstance();
 
-    void StartAttack(const MacAddress& apMac, std::string_view ssid, uint8_t channel);
-    void StopAttack();
+    void Start(const MacAddress& apMac, std::string_view ssid, uint8_t channel);
+    void Stop();
     
     void OnEapolReceived(const MacAddress& srcMac);
 
-    bool IsAttacking() const { return isActive_.load(); }
+    bool IsActive() const { return isActive_.load(); }
     bool IsHandshakeCaught() const { return handshakeCaught_.load(); }
     
     uint32_t GetAuthSent() const { return authSent_.load(); }

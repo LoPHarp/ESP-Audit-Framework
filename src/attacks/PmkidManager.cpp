@@ -15,9 +15,9 @@ PmkidManager& PmkidManager::GetInstance()
     return instance;
 }
 
-void PmkidManager::StartAttack(const MacAddress& apMac, string_view ssid, uint8_t channel)
+void PmkidManager::Start(const MacAddress& apMac, string_view ssid, uint8_t channel)
 {
-    if (isActive_.load()) StopAttack();
+    if (isActive_.load()) Stop();
 
     authSent_.store(0);
     assocSent_.store(0);
@@ -34,7 +34,7 @@ void PmkidManager::StartAttack(const MacAddress& apMac, string_view ssid, uint8_
     xTaskCreate(AttackTask, "PmkidTask", 4096, this, 2, &attackTaskHandle_);
 }
 
-void PmkidManager::StopAttack()
+void PmkidManager::Stop()
 {
     if (!isActive_.load()) return;
     

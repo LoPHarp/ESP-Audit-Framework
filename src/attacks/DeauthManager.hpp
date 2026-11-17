@@ -22,9 +22,9 @@ public:
 
     void SendDeauthPacket(const MacAddress& dest, const MacAddress& src, const MacAddress& bssid, uint16_t reasonCode = 7);
 
-    void StartAttack(AttackMode mode, const MacAddress& apMac = {0}, uint8_t channel = 1, const MacAddress& clientMac = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF});
-    void StopAttack();
-    bool IsAttacking() const { return isAttacking_.load(); }
+    void Start(AttackMode mode, const MacAddress& apMac = {0}, uint8_t channel = 1, const MacAddress& clientMac = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF});
+    void Stop();
+    bool IsActive() const { return isAttacking_.load(); }
 
     uint32_t GetPacketsSent() const { return packetsSent_.load(); }
     AttackMode GetCurrentMode() const { return currentMode_; }

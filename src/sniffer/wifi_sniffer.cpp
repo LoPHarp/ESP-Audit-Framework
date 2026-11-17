@@ -88,13 +88,13 @@ void WifiSniffer::HopperTask(void* arg)
         bool lockChannel = false;
         
         auto deauthMode = DeauthManager::GetInstance().GetCurrentMode();
-        if (DeauthManager::GetInstance().IsAttacking() && deauthMode != AttackMode::GlobalSpam) 
+        if (DeauthManager::GetInstance().IsActive() && deauthMode != AttackMode::GlobalSpam) 
             lockChannel = true;
             
-        if (BeaconSpamManager::GetInstance().IsAttacking() && BeaconSpamManager::GetInstance().GetTargetChannel() != BEACON_SPAM_HOPPING)
+        if (BeaconSpamManager::GetInstance().IsActive() && BeaconSpamManager::GetInstance().GetTargetChannel() != BEACON_SPAM_HOPPING)
             lockChannel = true;
 
-        if (PmkidManager::GetInstance().IsAttacking())
+        if (PmkidManager::GetInstance().IsActive())
             lockChannel = true;
 
         if (!lockChannel)

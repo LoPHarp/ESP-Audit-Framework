@@ -47,9 +47,9 @@ void DeauthManager::SendDeauthPacket(const MacAddress& dest, const MacAddress& s
     packetsSent_.fetch_add(1);
 }
 
-void DeauthManager::StartAttack(AttackMode mode, const MacAddress& apMac, uint8_t channel, const MacAddress& clientMac)
+void DeauthManager::Start(AttackMode mode, const MacAddress& apMac, uint8_t channel, const MacAddress& clientMac)
 {
-    if (isAttacking_.load()) StopAttack();
+    if (isAttacking_.load()) Stop();
 
     packetsSent_.store(0);
     currentMode_ = mode;
@@ -97,7 +97,7 @@ void DeauthManager::StartAttack(AttackMode mode, const MacAddress& apMac, uint8_
     }
 }
 
-void DeauthManager::StopAttack()
+void DeauthManager::Stop()
 {
     if (!isAttacking_.load()) return;
     

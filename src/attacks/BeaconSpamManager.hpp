@@ -13,10 +13,10 @@ class BeaconSpamManager
 public:
     static BeaconSpamManager& GetInstance();
 
-    void StartAttack(uint8_t channel = BEACON_SPAM_HOPPING);
-    void StopAttack();
+    void Start(uint8_t channel = BEACON_SPAM_HOPPING);
+    void Stop();
 
-    bool IsAttacking() const;
+    bool IsActive() const;
     uint32_t GetPacketsSent() const;
     uint8_t GetTargetChannel() const;
 
