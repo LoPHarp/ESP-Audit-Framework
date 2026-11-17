@@ -3,10 +3,10 @@
 #include "../sniffer/sniffer.hpp"
 #include "../sniffer/wifi_sniffer.hpp"
 #include "../storage/AccessPointManager.hpp"
-#include "../Attacks/DeauthManager.hpp"
-#include "../Attacks/BeaconSpamManager.hpp"
-#include "../Attacks/PmkidManager.hpp"
-#include "../Attacks/HandshakeCatcher.hpp"
+#include "../attacks/DeauthManager.hpp"
+#include "../attacks/BeaconSpamManager.hpp"
+#include "../attacks/PmkidManager.hpp"
+#include "../attacks/HandshakeCatcher.hpp"
 
 #include <cJSON.h>
 #include <cstdio>
@@ -129,7 +129,7 @@ void SerialProtocol::HandleLine(const char* line)
     }
     else if (cmd == "beacon_spam_stop")
     {
-        BeaconSpamManager::GetInstance().Stop();
+        BeaconSpamManager::GetInstance().StopAttack();
         SendAck(cmd.c_str(), true);
     }
     else if (cmd == "pmkid_start")
@@ -145,7 +145,7 @@ void SerialProtocol::HandleLine(const char* line)
     else if (cmd == "stop_all_attacks")
     {
         DeauthManager::GetInstance().StopAttack();
-        BeaconSpamManager::GetInstance().Stop();
+        BeaconSpamManager::GetInstance().StopAttack();
         PmkidManager::GetInstance().StopAttack();
         SendAck(cmd.c_str(), true);
     }
@@ -183,7 +183,7 @@ void SerialProtocol::HandleBeaconSpamStart(cJSON* root)
 {
     cJSON* channelItem = cJSON_GetObjectItem(root, "channel");
     uint8_t channel = cJSON_IsNumber(channelItem) ? static_cast<uint8_t>(channelItem->valueint) : BEACON_SPAM_HOPPING;
-    BeaconSpamManager::GetInstance().Start(channel);
+    BeaconSpamManager::GetInstance().StartAttack(channel);
 }
 
 void SerialProtocol::HandlePmkidStart(cJSON* root)
@@ -235,7 +235,7 @@ void SerialProtocol::SendApList()
         }
 
         cJSON* item = cJSON_CreateObject();
-        cJSON_AddStringToObject(item, "bssid", ap.bssid.toString().c_str());
+        cJSON_AddStringToObject(item, "bssid", ap.bssid.ToString().c_str());
         cJSON_AddStringToObject(item, "ssid", ap.ssid);
         cJSON_AddNumberToObject(item, "rssi", ap.rssi);
         cJSON_AddNumberToObject(item, "channel", ap.channel);
@@ -268,8 +268,8 @@ void SerialProtocol::SendStationList()
         }
 
         cJSON* item = cJSON_CreateObject();
-        cJSON_AddStringToObject(item, "mac", st.mac.toString().c_str());
-        cJSON_AddStringToObject(item, "bssid", st.bssid.toString().c_str());
+        cJSON_AddStringToObject(item, "mac", st.mac.ToString().c_str());
+        cJSON_AddStringToObject(item, "bssid", st.bssid.ToString().c_str());
         cJSON_AddNumberToObject(item, "rssi", st.rssi);
         cJSON_AddStringToObject(item, "ap_ssid", apSsid.c_str());
         cJSON_AddItemToArray(arr, item);
@@ -290,17 +290,17 @@ void SerialProtocol::SendTelemetry()
     cJSON_AddNumberToObject(root, "session_eapol", handshake.GetSessionEapolCount());
     cJSON_AddBoolToObject(root, "passive_eapol", handshake.IsPassiveCollectionEnabled());
 
-    if (beaconSpam.IsActive())
+    if (beaconSpam.IsAttacking())
     {
         cJSON_AddStringToObject(root, "attack", "beacon_spam");
         cJSON_AddNumberToObject(root, "channel", beaconSpam.GetTargetChannel());
         cJSON_AddNumberToObject(root, "packets_sent", beaconSpam.GetPacketsSent());
         cJSON_AddNumberToObject(root, "eapol_count", handshake.GetPacketsInQueue());
     }
-    else if (pmkid.IsActive())
+    else if (pmkid.IsAttacking())
     {
         cJSON_AddStringToObject(root, "attack", "pmkid");
-        cJSON_AddStringToObject(root, "target_ap", pmkid.GetTargetAp().toString().c_str());
+        cJSON_AddStringToObject(root, "target_ap", pmkid.GetTargetAp().ToString().c_str());
         cJSON_AddNumberToObject(root, "auth_sent", pmkid.GetAuthSent());
         cJSON_AddNumberToObject(root, "assoc_sent", pmkid.GetAssocSent());
         cJSON_AddBoolToObject(root, "caught", pmkid.IsHandshakeCaught());
@@ -328,8 +328,8 @@ void SerialProtocol::PublishState()
     uint32_t currentApVersion = AccessPointManager::GetInstance().GetDataVersion();
 
     bool anyAttackActive = DeauthManager::GetInstance().IsAttacking()
-        || BeaconSpamManager::GetInstance().IsActive()
-        || PmkidManager::GetInstance().IsActive();
+        || BeaconSpamManager::GetInstance().IsAttacking()
+        || PmkidManager::GetInstance().IsAttacking();
 
     // Во время активной атаки телеметрия обновляется чаще, чем список точек доступа.
     uint32_t telemetryPeriod = anyAttackActive ? pdMS_TO_TICKS(300) : pdMS_TO_TICKS(1000);

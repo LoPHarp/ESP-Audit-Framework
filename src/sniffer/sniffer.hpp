@@ -8,7 +8,7 @@
 struct MacAddress
 {
     uint8_t addr[6];
-    std::string toString() const;
+    std::string ToString() const;
     static MacAddress FromString(std::string_view text);
 
     bool operator==(const MacAddress& other) const

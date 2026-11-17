@@ -5,7 +5,7 @@
 
 using namespace std;
 
-optional<FrameVariant> FrameParser::parse(span<const uint8_t> buffer, int8_t rssi)
+optional<FrameVariant> FrameParser::Parse(span<const uint8_t> buffer, int8_t rssi)
 {
     if(buffer.size() < 24)
         return nullopt;
@@ -69,7 +69,7 @@ optional<FrameVariant> FrameParser::parse(span<const uint8_t> buffer, int8_t rss
         beacon.base = baseFrame;
         memset(beacon.ssid, 0, sizeof(beacon.ssid));
 
-        if(!parseBeaconTags(buffer.subspan(24), beacon))
+        if(!ParseBeaconTags(buffer.subspan(24), beacon))
             return nullopt;
 
         return FrameVariant{beacon};
@@ -80,7 +80,7 @@ optional<FrameVariant> FrameParser::parse(span<const uint8_t> buffer, int8_t rss
         probe.base = baseFrame;
         memset(probe.ssid, 0, sizeof(probe.ssid));
 
-        if(!parseProbeRequestTags(buffer.subspan(24), probe))
+        if(!ParseProbeRequestTags(buffer.subspan(24), probe))
             return nullopt;
 
         return FrameVariant{probe};
@@ -89,7 +89,7 @@ optional<FrameVariant> FrameParser::parse(span<const uint8_t> buffer, int8_t rss
     return nullopt;
 }
 
-bool FrameParser::parseBeaconTags(span<const uint8_t> payload, BeaconFrame& beacon)
+bool FrameParser::ParseBeaconTags(span<const uint8_t> payload, BeaconFrame& beacon)
 {
     if(payload.size() < 16)
         return false;
@@ -120,7 +120,7 @@ bool FrameParser::parseBeaconTags(span<const uint8_t> payload, BeaconFrame& beac
         }
         else if (tagNumber == 48)
         {
-            parseRSN(payload.subspan(offset + 2, tagLength), beacon.security);
+            ParseRSN(payload.subspan(offset + 2, tagLength), beacon.security);
         }
         
         offset += 2 + tagLength;
@@ -129,7 +129,7 @@ bool FrameParser::parseBeaconTags(span<const uint8_t> payload, BeaconFrame& beac
     return true;
 }
 
-void FrameParser::parseRSN(span<const uint8_t> rsnData, SecurityInfo& sec)
+void FrameParser::ParseRSN(span<const uint8_t> rsnData, SecurityInfo& sec)
 {
     if (rsnData.size() < 2)
         return;
@@ -164,7 +164,7 @@ void FrameParser::parseRSN(span<const uint8_t> rsnData, SecurityInfo& sec)
     sec.isPMFCapable = (rsnCaps & (1 << 7)) != 0;
 }
 
-bool FrameParser::parseProbeRequestTags(span<const uint8_t> payload, ProbeRequestFrame& probe)
+bool FrameParser::ParseProbeRequestTags(span<const uint8_t> payload, ProbeRequestFrame& probe)
 {
     size_t offset = 0;
     size_t fcs_length = 4;

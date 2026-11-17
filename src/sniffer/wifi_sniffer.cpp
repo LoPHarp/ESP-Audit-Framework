@@ -54,7 +54,7 @@ void WifiSniffer::promiscuous_rx_cb(void* buf, wifi_promiscuous_pkt_type_t type)
     auto* pkt = reinterpret_cast<wifi_promiscuous_pkt_t*>(buf);
     span<const uint8_t> payload(pkt->payload, pkt->rx_ctrl.sig_len);
 
-    auto result = FrameParser::parse(payload, pkt->rx_ctrl.rssi);
+    auto result = FrameParser::Parse(payload, pkt->rx_ctrl.rssi);
     
     if(result)
     {
@@ -91,10 +91,10 @@ void WifiSniffer::HopperTask(void* arg)
         if (DeauthManager::GetInstance().IsAttacking() && deauthMode != AttackMode::GlobalSpam) 
             lockChannel = true;
             
-        if (BeaconSpamManager::GetInstance().IsActive() && BeaconSpamManager::GetInstance().GetTargetChannel() != BEACON_SPAM_HOPPING) 
+        if (BeaconSpamManager::GetInstance().IsAttacking() && BeaconSpamManager::GetInstance().GetTargetChannel() != BEACON_SPAM_HOPPING)
             lockChannel = true;
-            
-        if (PmkidManager::GetInstance().IsActive()) 
+
+        if (PmkidManager::GetInstance().IsAttacking())
             lockChannel = true;
 
         if (!lockChannel)

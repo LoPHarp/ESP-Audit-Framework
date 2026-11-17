@@ -15,9 +15,9 @@ BeaconSpamManager& BeaconSpamManager::GetInstance()
     return instance;
 }
 
-void BeaconSpamManager::Start(uint8_t channel)
+void BeaconSpamManager::StartAttack(uint8_t channel)
 {
-    if (isActive_.load()) Stop();
+    if (isActive_.load()) StopAttack();
 
     packetsSent_.store(0);
     targetChannel_ = channel;
@@ -27,7 +27,7 @@ void BeaconSpamManager::Start(uint8_t channel)
     xTaskCreate(SpamTask, "SpamTask", 3072, this, 2, &spamTaskHandle_);
 }
 
-void BeaconSpamManager::Stop()
+void BeaconSpamManager::StopAttack()
 {
     if (!isActive_.load()) return;
 
@@ -44,7 +44,7 @@ void BeaconSpamManager::Stop()
     }
 }
 
-bool BeaconSpamManager::IsActive() const
+bool BeaconSpamManager::IsAttacking() const
 {
     return isActive_.load();
 }

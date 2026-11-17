@@ -1,7 +1,7 @@
 #include "core_application.hpp"
 #include "../comm/SerialProtocol.hpp"
 #include "../storage/AccessPointManager.hpp"
-#include "../Attacks/HandshakeCatcher.hpp"
+#include "../attacks/HandshakeCatcher.hpp"
 //#include "../storage/PcapWriter.hpp"
 #include "../hardware/RTCManager.hpp"
 

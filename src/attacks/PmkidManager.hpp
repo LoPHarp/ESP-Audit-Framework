@@ -16,7 +16,7 @@ public:
     
     void OnEapolReceived(const MacAddress& srcMac);
 
-    bool IsActive() const { return isActive_.load(); }
+    bool IsAttacking() const { return isActive_.load(); }
     bool IsHandshakeCaught() const { return handshakeCaught_.load(); }
     
     uint32_t GetAuthSent() const { return authSent_.load(); }

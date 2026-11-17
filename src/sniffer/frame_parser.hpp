@@ -9,10 +9,10 @@
 class FrameParser
 {
 public:
-    static std::optional<FrameVariant> parse(std::span<const uint8_t> buffer, int8_t rssi);
+    static std::optional<FrameVariant> Parse(std::span<const uint8_t> buffer, int8_t rssi);
 
 private:
-    static bool parseBeaconTags(std::span<const uint8_t> payload, BeaconFrame& beacon); 
-    static bool parseProbeRequestTags(std::span<const uint8_t> payload, ProbeRequestFrame& probe);
-    static void parseRSN(std::span<const uint8_t> rsnData, SecurityInfo& sec);
+    static bool ParseBeaconTags(std::span<const uint8_t> payload, BeaconFrame& beacon); 
+    static bool ParseProbeRequestTags(std::span<const uint8_t> payload, ProbeRequestFrame& probe);
+    static void ParseRSN(std::span<const uint8_t> rsnData, SecurityInfo& sec);
 };
