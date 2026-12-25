@@ -1,10 +1,13 @@
 # Computer System for Wi-Fi Security Auditing based on ESP32
 
+**🇬🇧 English · [🇷🇺 Русский](README.ru.md)**
+
 This project is a Bachelor's diploma work developed for the National Technical University of Ukraine "Igor Sikorsky Kyiv Polytechnic Institute". It features a portable, autonomous, and high-performance embedded system designed for security auditing of IEEE 802.11 (Wi-Fi) networks.
 
 [![C++20](https://img.shields.io/badge/Language-C%2B%2B20-blue.svg)](https://isocpp.org/)
 [![ESP-IDF](https://img.shields.io/badge/Framework-ESP--IDF-orange.svg)](https://docs.espressif.com/)
 [![FreeRTOS](https://img.shields.io/badge/OS-FreeRTOS-green.svg)](https://www.freertos.org/)
+[![Qt 6](https://img.shields.io/badge/Desktop%20GUI-Qt%206-41cd52.svg)](https://www.qt.io/)
 
 ---
 
@@ -19,12 +22,6 @@ and all control + visualization moved to a companion **Qt/QML desktop app**
 |---|---|
 | ![Wi-Fi controller panel](previews/screens/screenshot_wifi.png) | ![Bluetooth controller panel](previews/screens/screenshot_bluetooth.png) |
 
-**Interface preview (simulated UI, offscreen-rendered — no live device data):**
-
-![Desktop controller preview](previews/demo_v2.gif)
-
-A higher-quality version is at [`previews/demo_v2.mp4`](previews/demo_v2.mp4).
-
 **What's new on top of the original diploma build:**
 *   **Qt/QML desktop controller** — connects over USB-serial, renders live AP/station
     lists, signal bars, capture/telemetry counters and a target panel, with no
@@ -36,11 +33,11 @@ A higher-quality version is at [`previews/demo_v2.mp4`](previews/demo_v2.mp4).
     spam, GATT client, Classic BR/EDR inquiry, and A2DP-source test playback —
     exposed in the GUI's Bluetooth panel.
 *   **New Wi-Fi modules:** Evil Twin AP (`src/net/EvilTwin.*`), network scanner
-    (`src/net/NetScanner.*`), IGTK replay and PMF-bypass attacks for 802.11w-protected
+    (`src/net/NetScanner.*`), IGTK replay and PMF-bypass checks for 802.11w-protected
     networks.
 *   Removed on-device pcap storage and RTC handling — capture and timestamping are
     now owned by the desktop controller, which simplified the firmware and freed
-    flash/RAM for the new attack modules.
+    flash/RAM for the new modules.
 
 ### Version 1 — Original Diploma Demo
 The video below shows the original, display-equipped version of the device (the
@@ -63,35 +60,46 @@ Access the full technical report (Explanatory Note):
 
 ---
 
-## Technical Algorithms
-The system utilizes advanced multi-threaded processing to ensure high-performance auditing without packet loss.
+## How It Works — Overview
 
-### 1. Passive EAPOL Capture
-![Algorithm for passive EAPOL frame capture](Resources/Diagrams/eapol_capture.png)
+A conceptual, high-level look at the four audit capabilities, independent of
+implementation detail:
 
-### 2. Global Deauthentication Attack
-![Algorithm for global deauthentication attack](Resources/Diagrams/deauth_attack.png)
+<table>
+<tr><td width="50%">
 
-### 3. Beacon Spam (Network Stress Testing)
-![Algorithm for fictitious network generation](Resources/Diagrams/beacon_spam.png)
+![Passive radio monitoring](Resources/Diagrams/animated/concept_passive_monitoring.svg)
 
-### 4. Clientless PMKID Capture
-![Algorithm for clientless PMKID capture](Resources/Diagrams/pmkid_capture.png)
+</td><td width="50%">
+
+![Network resilience test](Resources/Diagrams/animated/concept_resilience_test.svg)
+
+</td></tr>
+<tr><td width="50%">
+
+![Broadcast stress test](Resources/Diagrams/animated/concept_broadcast_stress_test.svg)
+
+</td><td width="50%">
+
+![Key exchange check](Resources/Diagrams/animated/concept_key_exchange_check.svg)
+
+</td></tr>
+</table>
 
 ---
 
 ## Key Features
 *   **Passive Radio Monitoring:** Panoramic packet analysis and detection of hidden networks.
 *   **Active Security Auditing:**
-    *   **Deauthentication Attacks:** Targeted or broadcasted frame injection.
-    *   **PMKID Capture:** Clientless recovery of network keys by exploiting RSN (802.11r) roaming vulnerabilities.
-    *   **Beacon Spam:** Simulation of multiple fictitious APs to stress-test network management.
+    *   **Deauthentication Testing:** Checks how a network and its clients handle standard 802.11 management frames.
+    *   **PMKID-style Key Exchange Check:** Clientless test of a password's offline cracking resistance.
+    *   **Beacon Spam:** Broadcast-stress testing of nearby devices' network discovery.
     *   **Evil Twin & Network Scanning:** Rogue AP cloning and active network reconnaissance.
-    *   **IGTK Replay / PMF Bypass:** Attacks targeting 802.11w-protected management frames.
+    *   **IGTK Replay / PMF Bypass:** Checks targeting 802.11w-protected management frames.
     *   **Bluetooth (optional):** BLE scan/spam/GATT, Classic BR/EDR inquiry, A2DP test playback.
 *   **Desktop Controller GUI:** A Qt/QML application (`gui/`) renders live telemetry,
-    AP/station lists and attack controls over USB-serial — the device itself is headless.
-*   **Multithreaded Architecture:** Managed by **FreeRTOS**, ensuring independent execution of RF monitoring and attack generation on the device, in parallel with the desktop UI.
+    AP/station lists and test controls over USB-serial — the device itself is headless.
+*   **Multithreaded Architecture:** Managed by **FreeRTOS**, ensuring independent execution of RF monitoring and test traffic generation on the device, in parallel with the desktop UI.
 
 ## Architecture & Design
 The software is architected using modern **C++20 standards** with robust design patterns:
@@ -103,4 +111,8 @@ The software is architected using modern **C++20 standards** with robust design 
     that protocol — not just the bundled Qt app — can drive it.
 
 ---
+
+> This tool is intended for auditing networks and devices you own or are
+> explicitly authorized to test. Lawful use is the operator's responsibility.
+
 *Developed by Denys Manuilov (KV-21) | KPI Igor Sikorsky, 2026.*
