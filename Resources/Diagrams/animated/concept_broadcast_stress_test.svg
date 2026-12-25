@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     viewBox="0 0 560 734" width="560" height="734">
+     viewBox="0 0 560 754" width="560" height="754">
   <defs>
         <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
           <feGaussianBlur stdDeviation="3.4" result="b"/>
@@ -13,8 +13,8 @@
                 markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#8ac5b5"/>
         </marker></defs>
-  <rect width="560" height="734" fill="#0a161b"/>
-  <rect width="560" height="734" fill="url(#vignette)"/>
+  <rect width="560" height="754" fill="#0a161b"/>
+  <rect width="560" height="754" fill="url(#vignette)"/>
   <text x="20" y="28" fill="#d7fff0" font-size="17" font-weight="700" font-family="DejaVu Sans, Verdana, Arial, sans-serif">Стресс-тест обнаружения сетей</text>
   <text x="20" y="46" fill="#8ac5b5" font-size="12.5" font-family="DejaVu Sans, Verdana, Arial, sans-serif">Общий принцип: как создаётся нагрузка фейковыми объявлениями сетей</text>
   
@@ -25,64 +25,64 @@
                 fill="#16303a" stroke="#4dff8a" stroke-width="1.8"/>
           <text x="280.0" y="90.0" text-anchor="middle" fill="#4dff8a"
                 font-size="12.5" font-weight="600" font-family="DejaVu Sans, Verdana, Arial, sans-serif">Старт теста</text>
-          <animate xlink:href="#glow-s0" attributeName="opacity" values="0.18;0.5;0.18" dur="3.90s" begin="-1.01s" repeatCount="indefinite"/>
+          <animate xlink:href="#glow-s0" attributeName="opacity" values="0.18;0.5;0.18" dur="4.80s" begin="-1.01s" repeatCount="indefinite"/>
         </g>
         <g id="node-s1">
-          <rect id="glow-s1" x="98.0" y="148" width="364" height="50" rx="8" ry="8"
+          <rect id="glow-s1" x="98.0" y="148.0" width="364" height="50" rx="8" ry="8"
                 fill="none" stroke="#9d5cff" stroke-width="2.5" filter="url(#glow)" opacity="0.18"/>
-          <rect x="100.0" y="150" width="360" height="46" rx="6" ry="6"
+          <rect x="100.0" y="150.0" width="360" height="46" rx="6" ry="6"
                 fill="#0f2129" stroke="#9d5cff" stroke-width="1.6"/>
           <text text-anchor="middle" fill="#d7fff0" font-size="13" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><tspan x="280.0" y="165.0">Генерация тестовых</tspan><tspan x="280.0" y="181.0">имён сетей</tspan></text>
-          <animate xlink:href="#glow-s1" attributeName="opacity" values="0.18;0.5;0.18" dur="3.90s" begin="-2.06s" repeatCount="indefinite"/>
+          <animate xlink:href="#glow-s1" attributeName="opacity" values="0.18;0.5;0.18" dur="4.20s" begin="-2.06s" repeatCount="indefinite"/>
         </g>
         <g id="node-s2">
-          <rect id="glow-s2" x="98.0" y="240" width="364" height="50" rx="8" ry="8"
+          <rect id="glow-s2" x="98.0" y="240.0" width="364" height="50" rx="8" ry="8"
                 fill="none" stroke="#9d5cff" stroke-width="2.5" filter="url(#glow)" opacity="0.18"/>
-          <rect x="100.0" y="242" width="360" height="46" rx="6" ry="6"
+          <rect x="100.0" y="242.0" width="360" height="46" rx="6" ry="6"
                 fill="#0f2129" stroke="#9d5cff" stroke-width="1.6"/>
           <text text-anchor="middle" fill="#d7fff0" font-size="13" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><tspan x="280.0" y="257.0">Трансляция объявлений</tspan><tspan x="280.0" y="273.0">в эфир</tspan></text>
-          <animate xlink:href="#glow-s2" attributeName="opacity" values="0.18;0.5;0.18" dur="4.50s" begin="-1.66s" repeatCount="indefinite"/>
+          <animate xlink:href="#glow-s2" attributeName="opacity" values="0.18;0.5;0.18" dur="4.20s" begin="-1.66s" repeatCount="indefinite"/>
         </g>
         <g id="node-s3">
           <polygon id="glow-s3" points="280.0,331.0 458.0,366.0 280.0,401.0 102.0,366.0" fill="none" stroke="#ffb74d" stroke-width="2.5"
                    filter="url(#glow)" opacity="0.18"/>
           <polygon points="280.0,334.0 455.0,366.0 280.0,398.0 105.0,366.0" fill="#0f2129" stroke="#ffb74d" stroke-width="1.6"/>
           <text text-anchor="middle" fill="#d7fff0" font-size="12" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><tspan x="280.0" y="358.0">Нагрузки</tspan><tspan x="280.0" y="374.0">достаточно?</tspan></text>
-          <animate xlink:href="#glow-s3" attributeName="opacity" values="0.18;0.5;0.18" dur="3.90s" begin="-2.35s" repeatCount="indefinite"/>
+          <animate xlink:href="#glow-s3" attributeName="opacity" values="0.18;0.5;0.18" dur="4.20s" begin="-2.35s" repeatCount="indefinite"/>
         </g>
         <g id="node-s4">
-          <rect id="glow-s4" x="98.0" y="442" width="364" height="50" rx="8" ry="8"
+          <rect id="glow-s4" x="98.0" y="442.0" width="364" height="70" rx="8" ry="8"
                 fill="none" stroke="#9d5cff" stroke-width="2.5" filter="url(#glow)" opacity="0.18"/>
-          <rect x="100.0" y="444" width="360" height="46" rx="6" ry="6"
+          <rect x="100.0" y="444.0" width="360" height="66" rx="6" ry="6"
                 fill="#0f2129" stroke="#9d5cff" stroke-width="1.6"/>
-          <text text-anchor="middle" fill="#d7fff0" font-size="13" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><tspan x="280.0" y="451.0">Замер, как устройства</tspan><tspan x="280.0" y="467.0">справляются со списком</tspan><tspan x="280.0" y="483.0">сетей</tspan></text>
-          <animate xlink:href="#glow-s4" attributeName="opacity" values="0.18;0.5;0.18" dur="4.80s" begin="-2.13s" repeatCount="indefinite"/>
+          <text text-anchor="middle" fill="#d7fff0" font-size="13" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><tspan x="280.0" y="461.0">Замер, как устройства</tspan><tspan x="280.0" y="477.0">справляются со списком</tspan><tspan x="280.0" y="493.0">сетей</tspan></text>
+          <animate xlink:href="#glow-s4" attributeName="opacity" values="0.18;0.5;0.18" dur="4.20s" begin="-2.13s" repeatCount="indefinite"/>
         </g>
         <g id="node-s5">
-          <rect id="glow-s5" x="98.0" y="534" width="364" height="50" rx="8" ry="8"
+          <rect id="glow-s5" x="98.0" y="554.0" width="364" height="50" rx="8" ry="8"
                 fill="none" stroke="#9d5cff" stroke-width="2.5" filter="url(#glow)" opacity="0.18"/>
-          <rect x="100.0" y="536" width="360" height="46" rx="6" ry="6"
+          <rect x="100.0" y="556.0" width="360" height="46" rx="6" ry="6"
                 fill="#0f2129" stroke="#9d5cff" stroke-width="1.6"/>
-          <text text-anchor="middle" fill="#d7fff0" font-size="13" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><tspan x="280.0" y="559.0">Формирование отчёта</tspan></text>
-          <animate xlink:href="#glow-s5" attributeName="opacity" values="0.18;0.5;0.18" dur="4.50s" begin="-0.38s" repeatCount="indefinite"/>
+          <text text-anchor="middle" fill="#d7fff0" font-size="13" font-family="DejaVu Sans, Verdana, Arial, sans-serif"><tspan x="280.0" y="579.0">Формирование отчёта</tspan></text>
+          <animate xlink:href="#glow-s5" attributeName="opacity" values="0.18;0.5;0.18" dur="4.20s" begin="-0.38s" repeatCount="indefinite"/>
         </g>
         <g id="node-s6">
-          <rect id="glow-s6" x="208.0" y="626" width="144" height="40" rx="20.0" ry="20.0"
+          <rect id="glow-s6" x="208.0" y="646" width="144" height="40" rx="20.0" ry="20.0"
                 fill="none" stroke="#ff4d6d" stroke-width="2.5" filter="url(#glow)" opacity="0.18"/>
-          <rect x="210.0" y="628" width="140" height="36" rx="18.0" ry="18.0"
+          <rect x="210.0" y="648" width="140" height="36" rx="18.0" ry="18.0"
                 fill="#16303a" stroke="#ff4d6d" stroke-width="1.8"/>
-          <text x="280.0" y="650.0" text-anchor="middle" fill="#ff4d6d"
+          <text x="280.0" y="670.0" text-anchor="middle" fill="#ff4d6d"
                 font-size="12.5" font-weight="600" font-family="DejaVu Sans, Verdana, Arial, sans-serif">Готово</text>
           <animate xlink:href="#glow-s6" attributeName="opacity" values="0.18;0.5;0.18" dur="4.80s" begin="-2.15s" repeatCount="indefinite"/>
-        </g><path d="M280.0,104 L280.0,150" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,196 L280.0,242" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,288 L280.0,334" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,398 L280.0,444" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,490 L280.0,536" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,582 L280.0,628" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/>
+        </g><path d="M280.0,104 L280.0,150" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,196 L280.0,242" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,288 L280.0,334" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,398 L280.0,444" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,510 L280.0,556" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/><path d="M280.0,602 L280.0,648" fill="none" stroke="#8ac5b5" stroke-width="1.4" marker-end="url(#arrow)" opacity="0.8"/>
         <circle r="6" fill="#9d5cff" filter="url(#glow)">
           <animateMotion dur="9s" begin="0s" repeatCount="indefinite"
-                          calcMode="linear" path="M280.0,86.0 L280.0,646.0 L506.0,646.0 L506.0,86.0 L280.0,86.0 Z"/>
+                          calcMode="linear" path="M280.0,86.0 L280.0,666.0 L506.0,666.0 L506.0,86.0 L280.0,86.0 Z"/>
         </circle>
         <circle r="2.4" fill="#ffffff">
           <animateMotion dur="9s" begin="0s" repeatCount="indefinite"
-                          calcMode="linear" path="M280.0,86.0 L280.0,646.0 L506.0,646.0 L506.0,86.0 L280.0,86.0 Z"/>
+                          calcMode="linear" path="M280.0,86.0 L280.0,666.0 L506.0,666.0 L506.0,86.0 L280.0,86.0 Z"/>
         </circle>
-        <text x="20" y="718" fill="#8ac5b5" font-size="11.5" font-style="italic" font-family="DejaVu Sans, Verdana, Arial, sans-serif">стресс-тест обнаружения сетей клиентскими устройствами</text>
-  <rect x="0.5" y="0.5" width="559" height="733" fill="none" stroke="#1d555b"/>
+        <text x="20" y="738" fill="#8ac5b5" font-size="11.5" font-style="italic" font-family="DejaVu Sans, Verdana, Arial, sans-serif">стресс-тест обнаружения сетей клиентскими устройствами</text>
+  <rect x="0.5" y="0.5" width="559" height="753" fill="none" stroke="#1d555b"/>
 </svg>
