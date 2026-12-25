@@ -2,8 +2,8 @@
 #include "../comm/SerialProtocol.hpp"
 #include "../storage/AccessPointManager.hpp"
 #include "../attacks/HandshakeCatcher.hpp"
-//#include "../storage/PcapWriter.hpp"
-#include "../hardware/RTCManager.hpp"
+#include "../attacks/IgtkReplayManager.hpp"
+#include "../attacks/BleManager.hpp"
 
 #include <nvs_flash.h>
 #include <esp_wifi.h>
@@ -35,18 +35,40 @@ void CoreApplication::Initialize()
 
     AccessPointManager::GetInstance().Initialize();
     HandshakeCatcher::GetInstance().Initialize();
-    //PcapWriter::GetInstance().Initialize();
-    RTCManager::GetInstance().Initialize();
+    IgtkReplayManager::GetInstance().Initialize();
+#if ESP_BT_FEATURES_ENABLED
+    // BLE поднимается лениво при первом ble_*-старте, но контроллер можно
+    // инициализировать и заранее. Под флагом - по умолчанию выключено.
+    BleManager::GetInstance().Initialize();
+#endif
     SerialProtocol::GetInstance().Initialize();
+}
+
+namespace
+{
+    void PublishLoopTask(void*)
+    {
+        while (true)
+        {
+            SerialProtocol::GetInstance().PublishState();
+            vTaskDelay(pdMS_TO_TICKS(10));
+        }
+    }
 }
 
 void CoreApplication::Run()
 {
     // Приём команд от хоста идёт в отдельной задаче (SerialProtocol::RxTask).
-    // Здесь только периодически отдаём снапшот состояния обратно по UART.
+    // Сборка телеметрии (SendTelemetry) строит JSON через цепочки std::string
+    // operator+, что на ветке PMKID (лишнее поле target_ap через ToString())
+    // переполняло маленький стек системной задачи "main" и вызывало
+    // "stack overflow in task main" с перезагрузкой платы. Выносим цикл
+    // публикации состояния в отдельную задачу с заведомо большим стеком.
+    xTaskCreate(PublishLoopTask, "publish_state", 8192, nullptr, 4, nullptr);
+
+    // Сама задача main больше не нужна для прикладной логики - просто спим.
     while (true)
     {
-        SerialProtocol::GetInstance().PublishState();
-        vTaskDelay(pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }

@@ -22,6 +22,9 @@ public:
     uint32_t GetAuthSent() const { return authSent_.load(); }
     uint32_t GetAssocSent() const { return assocSent_.load(); }
     const MacAddress& GetTargetAp() const { return targetAp_; }
+    // MAC, под которым мы представляемся AP в этой сессии - нужен хосту, чтобы
+    // собрать хэш для hashcat (mode 16800: PMKID*MAC_AP*MAC_STA*ESSID).
+    const MacAddress& GetSpoofedMac() const { return spoofedMac_; }
 
 private:
     PmkidManager() = default;
@@ -43,6 +46,7 @@ private:
     MacAddress targetAp_;
     std::string targetSsid_;
     uint8_t targetChannel_{1};
+    MacAddress spoofedMac_{};
     
     TaskHandle_t attackTaskHandle_{nullptr};
 };

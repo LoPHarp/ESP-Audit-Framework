@@ -12,16 +12,26 @@ struct EapolPacket
 {
     uint8_t data[256];
     size_t length;
+    MacAddress bssid;
 };
 
 class HandshakeCatcher
 {
 public:
+    // BSSID сети, к которой относится кадр, + сами сырые байты - нужно, чтобы
+    // на хосте можно было сгруппировать перехваченные EAPOL/IGTK по точке
+    // доступа в один JSON-лог.
+    struct EapolCapture
+    {
+        MacAddress bssid;
+        std::vector<uint8_t> frame;
+    };
+
     static HandshakeCatcher& GetInstance();
 
     void Initialize();
     void ProcessEapolPacket(std::span<const uint8_t> rawPacket);
-    std::vector<std::vector<uint8_t>> GetAndClearBuffer();
+    std::vector<EapolCapture> GetAndClearBuffer();
 
     size_t GetBufferedBytesCount() const;
     size_t GetPacketsInQueue() const;

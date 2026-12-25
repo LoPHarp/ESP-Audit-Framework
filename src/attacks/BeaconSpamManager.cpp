@@ -15,13 +15,16 @@ BeaconSpamManager& BeaconSpamManager::GetInstance()
     return instance;
 }
 
-void BeaconSpamManager::Start(uint8_t channel)
+void BeaconSpamManager::Start(uint8_t channel, string_view ssidTemplate, bool appendCounter)
 {
     if (isActive_.load()) Stop();
 
     packetsSent_.store(0);
     targetChannel_ = channel;
     currentHoppingChannel_ = 1;
+    ssidTemplate_ = ssidTemplate.empty() ? string(kDefaultBeaconSsid) : string(ssidTemplate);
+    appendCounter_ = appendCounter;
+    activeSsidList_ = ssidListPending_; // снимок списка на время этого запуска
     isActive_.store(true);
 
     xTaskCreate(SpamTask, "SpamTask", 3072, this, 2, &spamTaskHandle_);
@@ -59,6 +62,24 @@ uint8_t BeaconSpamManager::GetTargetChannel() const
     if (targetChannel_ == BEACON_SPAM_HOPPING)
         return currentHoppingChannel_;
     return targetChannel_;
+}
+
+void BeaconSpamManager::ClearSsidList()
+{
+    ssidListPending_.clear();
+}
+
+void BeaconSpamManager::AddSsid(string_view ssid)
+{
+    if (ssid.empty()) return;
+    string s(ssid);
+    if (s.size() > 32) s.resize(32);
+    ssidListPending_.push_back(std::move(s));
+}
+
+size_t BeaconSpamManager::GetSsidListSize() const
+{
+    return ssidListPending_.size();
 }
 
 void BeaconSpamManager::SendFakeBeacon(string_view ssid, const MacAddress& bssid, uint8_t channel)
@@ -153,7 +174,13 @@ void BeaconSpamManager::SpamTask(void* arg)
         fakeMac.addr[0] &= 0xFE;
         fakeMac.addr[0] |= 0x02;
 
-        string fakeSsid = format("Pwned_Network_{}", spamCounter);
+        string fakeSsid;
+        if (!manager->activeSsidList_.empty())
+            fakeSsid = manager->activeSsidList_[spamCounter % manager->activeSsidList_.size()];
+        else
+            fakeSsid = manager->appendCounter_
+                ? format("{}_{}", manager->ssidTemplate_, spamCounter)
+                : manager->ssidTemplate_;
 
         uint8_t activeChannel = manager->targetChannel_;
 

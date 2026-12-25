@@ -125,6 +125,7 @@ void HandshakeCatcher::ProcessEapolPacket(span<const uint8_t> rawPacket)
         EapolPacket pkt;
         pkt.length = rawPacket.size();
         memcpy(pkt.data, rawPacket.data(), pkt.length);
+        pkt.bssid = bssid;
 
         BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 
@@ -142,14 +143,14 @@ void HandshakeCatcher::ProcessEapolPacket(span<const uint8_t> rawPacket)
     }
 }
 
-vector<vector<uint8_t>> HandshakeCatcher::GetAndClearBuffer()
+vector<HandshakeCatcher::EapolCapture> HandshakeCatcher::GetAndClearBuffer()
 {
-    vector<vector<uint8_t>> packets;
+    vector<EapolCapture> packets;
     if (eapolQueue_ == nullptr) return packets;
 
     EapolPacket pkt;
     while (xQueueReceive(eapolQueue_, &pkt, 0) == pdTRUE)
-        packets.emplace_back(pkt.data, pkt.data + pkt.length);
+        packets.push_back({pkt.bssid, vector<uint8_t>(pkt.data, pkt.data + pkt.length)});
 
     return packets;
 }

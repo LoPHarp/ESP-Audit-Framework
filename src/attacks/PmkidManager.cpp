@@ -178,14 +178,15 @@ void PmkidManager::AttackTask(void* arg)
     memcpy(&spoofedMac.addr[4], &r2, 2);
     spoofedMac.addr[0] &= 0xFE;
     spoofedMac.addr[0] |= 0x02;
+    manager->spoofedMac_ = spoofedMac;
 
     while (manager->isActive_.load() && !manager->handshakeCaught_.load())
     {
         manager->SendAuthFrame(manager->targetAp_, spoofedMac);
         manager->authSent_.fetch_add(1);
-        
+
         vTaskDelay(pdMS_TO_TICKS(10));
-        
+
         manager->SendAssocReqFrame(manager->targetAp_, spoofedMac, manager->targetSsid_);
         manager->assocSent_.fetch_add(1);
         
