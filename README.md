@@ -19,6 +19,12 @@ and all control + visualization moved to a companion **Qt/QML desktop app**
 |---|---|
 | ![Wi-Fi controller panel](previews/screens/screenshot_wifi.png) | ![Bluetooth controller panel](previews/screens/screenshot_bluetooth.png) |
 
+**Interface preview (simulated UI, offscreen-rendered — no live device data):**
+
+![Desktop controller preview](previews/demo_v2.gif)
+
+A higher-quality version is at [`previews/demo_v2.mp4`](previews/demo_v2.mp4).
+
 **What's new on top of the original diploma build:**
 *   **Qt/QML desktop controller** — connects over USB-serial, renders live AP/station
     lists, signal bars, capture/telemetry counters and a target panel, with no
@@ -49,8 +55,8 @@ Access the full technical report (Explanatory Note):
 *   [**Appendix E:** Presentation - Diploma Project](Resources/Docs/Presentation.pdf)
 *   [**Appendix A:** Structural Electrical Diagram (ІАЛЦ.467200.005 E1)](Resources/Docs/Appendix_A.pdf)
 *   [**Appendix B:** Schematic Electrical Diagram (ІАЛЦ.467200.006 E3)](Resources/Docs/Appendix_B.pdf)
-*   [**Appendix C:** Software Architecture (Class Diagram) (ІАЛЦ.467200.007 Д1)](Resources/Diagrams/Appendix_C.png)
-*   [**Appendix D:** Navigation & GUI Algorithm (ІАЛЦ.467200.008 Д2)](Resources/Diagrams/Appendix_D.png)
+*   [**Appendix C:** Software Architecture (Class Diagram) (ІАЛЦ.467200.007 Д1)](Resources/Docs/Appendix_C.pdf)
+*   [**Appendix D:** Navigation & GUI Algorithm (ІАЛЦ.467200.008 Д2)](Resources/Docs/Appendix_D.pdf)
 
 > Note: Appendices A–D and the report describe the original (v1) on-device
 > architecture; the desktop controller above is a post-diploma addition.
